@@ -44,7 +44,7 @@ Không công khai listener WebSocket thuần `ws://`; desktop production phải 
 
 `render.yaml` tạo một Web Service mới tên `hendy-master-relay` tại Singapore trên Free plan. `HENDY_RELAY_TOKEN` được Render tự sinh và không nằm trong Git. Health check là `GET /health`; WebSocket sử dụng `/relay`. Blueprint tạo resource mới, không adopt hoặc sửa các dịch vụ HENDY production khác. Free plan có thể ngủ khi không hoạt động nên phù hợp smoke test, không đảm bảo kết nối 24/7.
 
-Sau khi Blueprint được duyệt và deploy thành công, lấy token từ Environment của service và nhập vào mục Điều khiển tập trung trên từng desktop. Không gửi token trong issue/chat hoặc commit.
+Sau khi Blueprint được duyệt và deploy thành công, lấy token từ Environment của service và nhập vào mục Điều khiển tập trung trên từng desktop. Token phải là Bearer token 32–4096 ký tự hợp lệ; desktop và Relay cùng kiểm tra định dạng trước khi kết nối. Không gửi token trong issue/chat hoặc commit.
 
 ## API Relay
 
