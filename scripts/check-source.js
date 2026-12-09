@@ -21,7 +21,7 @@ function collectJavaScript(directory) {
 
 const files = [...new Set(roots.flatMap(collectJavaScript))].sort();
 if (!files.length) {
-  process.stderr.write('No JavaScript source or test files were found.\\n');
+  process.stderr.write('No JavaScript source or test files were found.\n');
   process.exit(1);
 }
 
@@ -30,10 +30,10 @@ for (const relative of files) {
   const full = path.join(root, relative);
   const result = spawnSync(process.execPath, ['--check', full], { encoding: 'utf8' });
   if (result.status !== 0) {
-    process.stderr.write(`${relative}:\\n${result.stderr || result.stdout}`);
+    process.stderr.write(`${relative}:\n${result.stderr || result.stdout}`);
     failed = true;
   }
 }
 
 if (failed) process.exit(1);
-process.stdout.write(`Syntax check passed for all ${files.length} JavaScript source/test files.\\n`);
+process.stdout.write(`Syntax check passed for all ${files.length} JavaScript source/test files.\n`);
