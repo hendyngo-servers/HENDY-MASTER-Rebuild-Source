@@ -25,8 +25,8 @@ jobs:
           root = Path.cwd().resolve()
           upload = root / "source-upload"
           parts = sorted(upload.glob("part*.txt"))
-          if len(parts) != 7:
-              raise SystemExit(f"Expected 7 source chunks, found {len(parts)}")
+          if len(parts) != 8:
+              raise SystemExit(f"Expected 8 source chunks, found {len(parts)}")
           encoded = "".join(p.read_text(encoding="ascii").strip() for p in parts)
           archive_bytes = base64.b64decode(encoded, validate=True)
           archive = root / "desktop-source.zip"
