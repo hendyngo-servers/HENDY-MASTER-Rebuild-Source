@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { safeWebUrl, safeOrigin, validateProxy, validateRemoteUrl, validateRemoteAction } = require('../src/main/validation');
+const { safeWebUrl, safeOrigin, validateProxy, validateRemoteUrl, validateRelayToken, validateRemoteAction } = require('../src/main/validation');
 
 test('accepts HTTPS website URLs and normalizes missing scheme', () => {
   assert.equal(safeWebUrl('example.com'), 'https://example.com/');
@@ -22,6 +22,16 @@ test('validates supported proxy types and ports', () => {
   assert.throws(() => validateProxy({ protocol: 'ftp', host: '127.0.0.1', port: 21 }));
   assert.throws(() => validateProxy({ protocol: 'http', host: 'proxy.example', port: 70000 }));
   assert.throws(() => validateProxy({ protocol: 'http', host: 'proxy.example', port: 8080, username: 'u' }));
+});
+
+test('requires strong, header-safe Relay bearer tokens', () => {
+  const token = 'R'.repeat(32) + '._-/+=';
+  assert.equal(validateRelayToken(token), token);
+  assert.equal(validateRelayToken(`  ${token}  `), token);
+  assert.throws(() => validateRelayToken('R'.repeat(31)), /32/);
+  assert.throws(() => validateRelayToken('R'.repeat(4097)), /4096/);
+  assert.throws(() => validateRelayToken('R'.repeat(31) + ' space'), /hợp lệ/);
+  assert.throws(() => validateRelayToken('R'.repeat(31) + '\\n'), /hợp lệ/);
 });
 
 test('requires WSS and limits remote command names', () => {
