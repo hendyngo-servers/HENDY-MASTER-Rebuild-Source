@@ -87,7 +87,9 @@ function authenticatedHello(socketUrl) {
 }
 
 async function main() {
-  if (token.length < 32) throw new Error('HENDY_RELAY_TOKEN secret is missing or shorter than 32 characters.');
+  if (token.length < 32 || token.length > 4096 || !/^[A-Za-z0-9._~+/-]+=*$/.test(token)) {
+    throw new Error('HENDY_RELAY_TOKEN secret is missing or is not a valid 32-4096 character Bearer token.');
+  }
   const base = new URL(relayUrl);
   const healthUrl = new URL('/health', base);
   const response = await fetch(healthUrl, { signal: AbortSignal.timeout(15000) });
