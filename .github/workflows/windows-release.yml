@@ -20,9 +20,9 @@ jobs:
       HENDY_RELAY_TOKEN: ${{ secrets.HENDY_RELAY_TOKEN }}
     steps:
       - name: Checkout main
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Node.js 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -42,9 +42,9 @@ jobs:
       WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
     steps:
       - name: Checkout main
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Node.js 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -89,7 +89,7 @@ jobs:
             [System.IO.File]::WriteAllText("$($file.FullName).sha256", $line + [Environment]::NewLine, [System.Text.Encoding]::ASCII)
           }
       - name: Upload signed Windows artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: HENDY-MASTER-Windows-x64
           path: |
