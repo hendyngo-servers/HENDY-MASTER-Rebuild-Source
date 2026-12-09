@@ -66,6 +66,8 @@ npm run build:win
 
 Cấu hình `electron-builder` yêu cầu ký số (`forceCodeSigning: true`). Quy trình build chỉ chạy sau khi CI, Render health và WebSocket xác thực đã đạt. Ký số cần chứng thư PFX/P12 hợp lệ cùng mật khẩu; lưu chúng trong GitHub Actions Secrets `WIN_CSC_LINK` và `WIN_CSC_KEY_PASSWORD`. Không đưa chứng thư hoặc mật khẩu vào source.
 
-## CI
+## CI và phát hành Windows
 
-GitHub Actions kiểm tra syntax, các bài test Node.js và các kiểm tra bảo mật source. Không đóng gói Windows/không ký số trong CI Relay smoke-test.
+GitHub Actions quét cú pháp JavaScript đệ quy trong `src/`, `relay/`, `scripts/` và `tests/`, kiểm tra không tái xuất hiện AI Manager trong runtime UI/API/IPC, rồi chạy toàn bộ bài test Node.js.
+
+Workflow phát hành Windows chỉ chấp nhận `workflow_dispatch` từ `main`: xác minh HTTPS health, xác minh WSS từ chối token thiếu/sai và chấp nhận Bearer token thật trước khi bắt đầu build Windows. Sau build, mọi EXE phải có Authenticode status `Valid`; workflow tạo SHA-256 checksum và lưu EXE/checksum thành artifact 14 ngày. Workflow này không thể hoàn tất nếu thiếu ba GitHub Actions Secrets đã nêu trong `docs/WINDOWS_RELEASE_SETUP.md`.
