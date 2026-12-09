@@ -56,6 +56,15 @@ function validateRemoteUrl(value) {
   return url.toString();
 }
 
+function validateRelayToken(value) {
+  if (typeof value !== 'string') throw new Error('Relay token phải là chuỗi.');
+  const token = value.trim();
+  if (token.length < 32 || token.length > 4096 || !/^[A-Za-z0-9._~+/-]+=*$/.test(token)) {
+    throw new Error('Relay token phải có từ 32 đến 4096 ký tự hợp lệ.');
+  }
+  return token;
+}
+
 function validateRemoteAction(action) {
   const allowed = new Set(['GET_STATE', 'ACTIVATE_TAB', 'RELOAD_TAB', 'CLOSE_TAB', 'NAVIGATE_TAB', 'OPEN_TAB']);
   if (!allowed.has(action)) throw new Error('Lệnh điều khiển từ xa không được hỗ trợ.');
@@ -66,4 +75,4 @@ function makeId(prefix = 'id') {
   return `${prefix}_${crypto.randomUUID()}`;
 }
 
-module.exports = { cleanText, safeWebUrl, safeOrigin, validateProxy, validateRemoteUrl, validateRemoteAction, makeId };
+module.exports = { cleanText, safeWebUrl, safeOrigin, validateProxy, validateRemoteUrl, validateRelayToken, validateRemoteAction, makeId };
