@@ -125,7 +125,8 @@ jobs:
           $notes = @"
           HENDY MASTER $version — Windows x64.
           
-          Release gate: Relay HTTPS/WSS preflight passed; source checks and tests passed; every EXE passed Windows Authenticode signature validation; SHA-256 checksum files are attached.
+          Windows Authenticode verification: Valid for every EXE included in this release.
+          Release gate: Relay HTTPS/WSS preflight passed; source checks and tests passed; SHA-256 checksum files are attached.
           
           These artifacts are published only by the protected Windows release workflow after signature verification.
           "@
