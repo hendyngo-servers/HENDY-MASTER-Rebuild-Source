@@ -34,8 +34,8 @@ jobs:
     needs: relay-preflight
     runs-on: windows-latest
     env:
-      CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
-      CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+      WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+      WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
@@ -47,10 +47,10 @@ jobs:
       - name: Require signing certificate secrets
         shell: pwsh
         run: |
-          if ([string]::IsNullOrWhiteSpace($env:CSC_LINK)) {
+          if ([string]::IsNullOrWhiteSpace($env:WIN_CSC_LINK)) {
             throw "WIN_CSC_LINK secret is missing."
           }
-          if ([string]::IsNullOrWhiteSpace($env:CSC_KEY_PASSWORD)) {
+          if ([string]::IsNullOrWhiteSpace($env:WIN_CSC_KEY_PASSWORD)) {
             throw "WIN_CSC_KEY_PASSWORD secret is missing."
           }
       - name: Install dependencies
