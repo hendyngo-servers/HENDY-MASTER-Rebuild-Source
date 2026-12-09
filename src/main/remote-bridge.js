@@ -2,7 +2,7 @@
 
 const { WebSocket } = require('ws');
 const crypto = require('node:crypto');
-const { validateRemoteAction } = require('./validation');
+const { validateRemoteUrl, validateRelayToken, validateRemoteAction } = require('./validation');
 
 class RemoteBridge {
   constructor({ onStatus, onDevices, onCommand, deviceId }) {
@@ -28,8 +28,8 @@ class RemoteBridge {
   async connect(url, token, label = 'HENDY Desktop') {
     this.disconnect();
     if (!url || !token) throw new Error('Cần URL WSS và token để kết nối.');
-    this.url = url;
-    this.token = token;
+    this.url = validateRemoteUrl(url);
+    this.token = validateRelayToken(token);
     this.label = label;
     this.enabled = true;
     this.retryDelay = 1000;
