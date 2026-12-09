@@ -4,7 +4,8 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const files = [
   'src/main/main.js', 'src/main/persistence.js', 'src/main/remote-bridge.js',
-  'src/main/validation.js', 'src/preload.js', 'src/renderer/renderer.js', 'relay/server.js', 'scripts/check-scope.js'
+  'src/main/validation.js', 'src/preload.js', 'src/renderer/renderer.js',
+  'relay/server.js', 'scripts/check-scope.js', 'scripts/verify-render-relay.js'
 ];
 let failed = false;
 for (const relative of files) {
