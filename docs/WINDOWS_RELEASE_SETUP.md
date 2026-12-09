@@ -1,6 +1,6 @@
 # HENDY MASTER — protected release setup
 
-The Windows release workflow is manual and gated. It will not start the Windows build until the live Relay health endpoint succeeds and the Relay rejects anonymous/invalid WSS credentials while accepting the configured Bearer token.
+The Windows release workflow is manual, main-only, and gated. Runs dispatched from a branch other than `main` skip both jobs. It will not start the Windows build until the live Relay health endpoint succeeds and the Relay rejects anonymous/invalid WSS credentials while accepting the configured Bearer token.
 
 ## Repository Actions secrets
 
@@ -25,6 +25,6 @@ From **Actions → HENDY MASTER Windows Release → Run workflow**:
 
 1. `relay-preflight` verifies HTTPS `/health`, WSS `/relay` rejects missing/invalid Bearer tokens, and an authenticated WSS client receives `hello_ack`.
 2. Only if step 1 succeeds, `windows-build-sign` installs dependencies, reruns source checks and tests, builds NSIS + portable x64 EXEs, and checks every EXE's Authenticode signature status is `Valid`.
-3. Signed EXEs are retained as the `HENDY-MASTER-Windows-x64` workflow artifact for 14 days.
+3. Every signed EXE is checked with Authenticode and receives a SHA-256 checksum file. EXEs and `.sha256` files are retained as the `HENDY-MASTER-Windows-x64` workflow artifact for 14 days.
 
 The workflow never prints the values of secrets. A failed Relay preflight prevents the Windows runner from starting.
