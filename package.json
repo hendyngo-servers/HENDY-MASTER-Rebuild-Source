@@ -1,0 +1,67 @@
+{
+  "name": "hendy-master-desktop",
+  "productName": "HENDY MASTER",
+  "version": "1.1.0",
+  "description": "HENDY MASTER secure Windows desktop and authenticated device/Bot Relay",
+  "main": "src/main/main.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "start:relay": "node relay/server.js",
+    "test": "node --test",
+    "check": "node scripts/check-source.js && node scripts/check-scope.js",
+    "build:win": "electron-builder --win nsis portable --x64",
+    "check:scope": "node scripts/check-scope.js"
+  },
+  "dependencies": {
+    "ws": "8.21.1"
+  },
+  "devDependencies": {
+    "electron": "45.6.2",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "vn.hendy.master",
+    "productName": "HENDY MASTER",
+    "directories": {
+      "output": "release"
+    },
+    "asar": true,
+    "files": [
+      "src/**/*",
+      "relay/**/*",
+      "docs/**/*",
+      "README.md",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "HENDY-MASTER-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "forceCodeSigning": true
+  }
+}

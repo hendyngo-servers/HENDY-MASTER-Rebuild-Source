@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none';">
+  <meta name="color-scheme" content="dark">
+  <title>HENDY MASTER</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./renderer.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-mark"><span class="brand-crown">♛</span><div><b>HENDY</b><small>MASTER CONTROL</small></div></div>
+      <div class="side-caption">WORKSPACE</div>
+      <nav id="main-nav" class="nav-list">
+        <button class="nav-item active" data-page="dashboard"><span>◈</span> Tổng quan</button>
+        <button class="nav-item" data-page="accounts"><span>▣</span> Tài khoản</button>
+        <button class="nav-item" data-page="browser"><span>▤</span> Trình duyệt</button>
+        <button class="nav-item" data-page="proxy"><span>⇄</span> Proxy</button>
+        <button class="nav-item" data-page="remote"><span>⌘</span> Điều khiển tập trung</button>
+        <button class="nav-item" data-page="registry"><span>◉</span> Thiết bị & Bot</button>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Cài đặt</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="secure-chip"><i></i><span>MÃ HÓA CỤC BỘ</span></div>
+        <div class="version-label">HENDY MASTER · 1.0.0</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><div class="eyebrow">DESKTOP CONTROL CENTER</div><h1 id="page-title">Tổng quan</h1></div>
+        <div class="topbar-right">
+          <span id="encryption-status" class="status-pill warn">Đang kiểm tra bảo mật</span>
+          <span id="remote-status" class="status-pill neutral">Remote offline</span>
+          <div class="avatar">H</div>
+        </div>
+      </header>
+
+      <section id="page-dashboard" class="page active">
+        <div class="welcome-row"><div><h2>Xin chào, HENDY.</h2><p>Quản lý phiên làm việc, tài khoản và kết nối từ một nơi.</p></div><button class="button primary" data-goto="browser">＋ Mở phiên trình duyệt</button></div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-icon purple">▣</div><div><span>Tài khoản</span><strong id="stat-accounts">0</strong><small>Hồ sơ đã lưu</small></div></article>
+          <article class="stat-card"><div class="stat-icon cyan">▤</div><div><span>Phiên trình duyệt</span><strong id="stat-tabs">0</strong><small>Tab đang quản lý</small></div></article>
+          <article class="stat-card"><div class="stat-icon green">⇄</div><div><span>Proxy</span><strong id="stat-proxies">0</strong><small>Cấu hình đã lưu</small></div></article>
+          <article class="stat-card"><div class="stat-icon yellow">⌘</div><div><span>Thiết bị online</span><strong id="stat-devices">0</strong><small>Trong mạng HENDY</small></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-head"><div><h3>Phiên gần đây</h3><p>Trạng thái các tab đã mở</p></div><button class="text-button" data-goto="browser">Xem trình duyệt →</button></div><div id="recent-tabs" class="empty-state">Chưa có phiên trình duyệt. Tạo tài khoản rồi mở website đầu tiên.</div></article>
+          <article class="panel"><div class="panel-head"><div><h3>Trung tâm bảo mật</h3><p>Kiểm soát dữ liệu nhạy cảm</p></div><span class="shield">◆</span></div><div class="security-list"><div><i class="check">✓</i><span>Mật khẩu được mã hóa bằng Windows DPAPI thông qua Electron Safe Storage.</span></div><div><i class="check">✓</i><span>Thông tin đăng nhập không được gửi qua kênh điều khiển từ xa.</span></div><div><i class="check">✓</i><span>Website chạy trong session riêng, không có Node.js hoặc preload.</span></div><div><i class="check">✓</i><span>Lệnh từ xa chỉ hoạt động khi người dùng bật quyền.</span></div></div></article>
+        </div>
+        <div class="notice info"><b>Lưu ý:</b> Bản mới không tự giải captcha, không tự đăng nhập và không đồng bộ mật khẩu lên máy chủ. Bạn chủ động sao chép thông tin từ kho bảo mật khi cần.</div>
+      </section>
+
+      <section id="page-accounts" class="page">
+        <div class="section-intro"><div><h2>Quản lý tài khoản</h2><p>Thông tin đăng nhập được mã hóa trên máy này. Không hiển thị mật khẩu trong bảng.</p></div></div>
+        <div class="panel form-panel"><div class="panel-head"><div><h3>Thêm tài khoản</h3><p>Tạo hồ sơ cho một website hoặc dịch vụ</p></div></div>
+          <form id="account-form" class="form-grid">
+            <label>Tên hiển thị<input name="name" required maxlength="80" placeholder="Ví dụ: Tài khoản chính"></label>
+            <label>Website HTTPS<input name="siteUrl" type="url" required placeholder="https://example.com"></label>
+            <label>Tên đăng nhập<input name="username" required autocomplete="off" maxlength="256"></label>
+            <label>Mật khẩu<input name="password" type="password" required autocomplete="new-password" maxlength="1024"></label>
+            <div class="form-actions"><button class="button primary" type="submit">Lưu vào kho mã hóa</button><span class="hint">Mật khẩu không được trả về giao diện sau khi lưu.</span></div>
+          </form>
+        </div>
+        <div class="panel"><div class="panel-head"><div><h3>Danh sách tài khoản</h3><p id="account-count">0 hồ sơ</p></div></div><div id="account-list" class="table-wrap"><div class="empty-state">Chưa có tài khoản.</div></div></div>
+      </section>
+
+      <section id="page-browser" class="page browser-page">
+        <div class="section-intro"><div><h2>Trình duyệt đa phiên</h2><p>Mỗi tài khoản có một vùng dữ liệu cookie riêng. Tab website không được truy cập API nội bộ.</p></div></div>
+        <div class="panel browser-tools">
+          <form id="browser-form" class="browser-form">
+            <label>Tài khoản<select id="browser-account" name="accountId" required><option value="">Chọn tài khoản</option></select></label>
+            <label class="url-field">Địa chỉ HTTPS<input id="browser-url" name="url" type="url" placeholder="https://example.com" required></label>
+            <button class="button primary" type="submit">Mở tab mới</button>
+          </form>
+          <div id="tab-strip" class="tab-strip"><span class="hint">Chưa mở tab</span></div>
+          <div class="browser-actions"><span id="active-tab-title">Chưa chọn phiên</span><div><button class="button small" id="browser-reload" disabled>↻ Tải lại</button><button class="button small danger-outline" id="browser-close" disabled>Đóng tab</button></div></div>
+          <div id="browser-stage" class="browser-stage"><div class="stage-empty"><div class="stage-symbol">▤</div><b>Không gian trình duyệt</b><span>Chọn tài khoản và mở một website HTTPS để bắt đầu.</span></div></div>
+        </div>
+      </section>
+
+      <section id="page-proxy" class="page">
+        <div class="section-intro"><div><h2>Quản lý Proxy</h2><p>Proxy được gán theo tài khoản. Username/password proxy được mã hóa, không xuất hiện trong danh sách.</p></div></div>
+        <div class="panel form-panel"><div class="panel-head"><div><h3>Thêm cấu hình Proxy</h3><p>HTTP, HTTPS hoặc SOCKS5</p></div></div>
+          <form id="proxy-form" class="form-grid proxy-grid">
+            <label>Tên proxy<input name="label" maxlength="80" placeholder="Proxy Hà Nội"></label>
+            <label>Gán cho tài khoản<select name="accountId" id="proxy-account" required><option value="">Chọn tài khoản</option></select></label>
+            <label>Giao thức<select name="protocol"><option value="http">HTTP</option><option value="https">HTTPS</option><option value="socks5">SOCKS5</option></select></label>
+            <label>Host<input name="host" required placeholder="127.0.0.1"></label>
+            <label>Port<input name="port" required type="number" min="1" max="65535" placeholder="8080"></label>
+            <label>Username (nếu có)<input name="username" autocomplete="off"></label>
+            <label>Password (nếu có)<input name="password" type="password" autocomplete="new-password"></label>
+            <div class="form-actions"><button class="button primary" type="submit">Lưu và gán Proxy</button><span class="hint">Kiểm tra IP sau khi gán để xác nhận kết nối.</span></div>
+          </form>
+        </div>
+        <div class="panel"><div class="panel-head"><div><h3>Proxy đã lưu</h3><p>Thông tin xác thực đã được ẩn</p></div><button id="homeproxy-open" class="button small">HomeProxy API</button></div><div id="proxy-list" class="table-wrap"><div class="empty-state">Chưa có proxy.</div></div></div>
+        <div class="panel compact-panel" id="homeproxy-panel" hidden><div class="panel-head"><div><h3>Kết nối HomeProxy</h3><p>Token được gửi từ Main Process đến đúng máy chủ HomeProxy qua HTTPS.</p></div><button id="homeproxy-hide" class="text-button">Ẩn</button></div>
+          <form id="homeproxy-form" class="form-grid"><label>API token<input name="token" type="password" autocomplete="new-password" required></label><label>Merchant ID<input name="merchant" autocomplete="off"></label><div class="form-actions"><button class="button primary" type="submit">Lưu token mã hóa</button><button class="button" id="homeproxy-check" type="button">Kiểm tra kết nối</button><button class="button" id="homeproxy-import" type="button">Nhập Proxy của tôi</button></div></form><p class="hint" id="homeproxy-result">Tác vụ mua Proxy/nạp ví bị khóa trong phiên bản này; chỉ hỗ trợ kiểm tra và nhập danh sách.</p>
+        </div>
+      </section>
+
+      <section id="page-remote" class="page">
+        <div class="section-intro"><div><h2>Điều khiển tập trung</h2><p>Kết nối các máy HENDY qua relay WSS riêng. Không có mật khẩu tài khoản hoặc proxy trong gói tin remote.</p></div></div>
+        <div class="panel form-panel"><div class="panel-head"><div><h3>Kết nối máy chủ relay</h3><p>Cần một máy chủ WSS do bạn quản lý; có thể triển khai thư mục relay kèm theo.</p></div><span id="remote-state-badge" class="status-pill neutral">Offline</span></div>
+          <form id="remote-form" class="form-grid"><label>Địa chỉ WSS<input name="url" type="url" placeholder="wss://your-relay.example.com" required></label><label>Relay token<input name="token" type="password" autocomplete="new-password" placeholder="Token bí mật tối thiểu 32 ký tự"></label><div class="form-actions"><label class="inline-check"><input id="allow-incoming" type="checkbox"> Cho phép thiết bị khác gửi lệnh đến máy này</label><button class="button primary" type="submit">Kết nối</button><button class="button danger-outline" type="button" id="remote-disconnect">Ngắt kết nối</button></div></form>
+        </div>
+        <div class="panel"><div class="panel-head"><div><h3>Thiết bị được kết nối</h3><p>Chọn thiết bị để xem trạng thái hoặc điều khiển tab.</p></div></div><div id="remote-devices" class="empty-state">Chưa có thiết bị khác trực tuyến.</div></div>
+        <div class="panel"><div class="panel-head"><div><h3>Website cho phép điều khiển từ xa</h3><p>Lệnh OPEN/NAVIGATE chỉ được phép đến đúng origin nằm trong danh sách.</p></div></div><form id="origin-form" class="inline-form"><input name="origin" type="url" placeholder="https://example.com" required><button class="button small primary" type="submit">Thêm website tin cậy</button></form><div id="origin-list" class="chip-list"></div></div>
+        <div class="notice warning"><b>Thiết kế an toàn:</b> thiết bị nhận phải bật quyền điều khiển từ xa tại máy đó. Relay chỉ chuyển tiếp lệnh; không được phép đọc kho thông tin đăng nhập hoặc lấy mật khẩu.</div>
+      </section>
+
+
+      <section id="page-registry" class="page">
+        <div class="section-intro"><div><h2>Device & Bot Registry</h2><p>Theo dõi thiết bị trực tuyến và metadata Bot đã đăng ký trên Relay.</p></div><button id="registry-refresh" class="button small">↻ Làm mới</button></div>
+        <div class="stat-grid registry-stats">
+          <article class="stat-card"><div class="stat-icon cyan">▣</div><div><span>Slave online</span><strong id="registry-slave-count">0</strong><small>Thiết bị đã kết nối</small></div></article>
+          <article class="stat-card"><div class="stat-icon green">◈</div><div><span>Bot đã đăng ký</span><strong id="registry-bot-count">0</strong><small>Metadata, không chứa thông tin đăng nhập</small></div></article>
+        </div>
+        <div class="dashboard-grid registry-grid">
+          <article class="panel"><div class="panel-head"><div><h3>Thiết bị / Slave</h3><p>Trạng thái hiện tại từ Relay</p></div></div><div id="registry-slaves" class="empty-state">Chưa tải dữ liệu.</div></article>
+          <article class="panel"><div class="panel-head"><div><h3>Bot Registry</h3><p>Danh sách Bot được đăng ký</p></div></div><div id="registry-bots" class="empty-state">Chưa tải dữ liệu.</div></article>
+        </div>
+
+      </section>
+
+      <section id="page-settings" class="page">
+        <div class="section-intro"><div><h2>Cài đặt & dữ liệu</h2><p>Cấu hình ứng dụng trên thiết bị hiện tại.</p></div></div>
+        <div class="panel"><div class="panel-head"><div><h3>Thông tin thiết bị</h3><p>ID dùng để nhận diện thiết bị trong relay riêng</p></div></div><div class="settings-row"><span>Device ID</span><code id="device-id">—</code></div><div class="settings-row"><span>Thư mục dữ liệu</span><button id="open-data-folder" class="button small">Mở thư mục</button></div><div class="settings-row"><span>Mã hóa</span><b id="settings-encryption">Đang kiểm tra</b></div><div class="settings-row"><span>Nguyên tắc</span><b>Không đồng bộ thông tin đăng nhập</b></div></div>
+        <div class="notice warning"><b>Khuyến nghị:</b> không sao chép tệp dữ liệu ứng dụng lên kho công khai. Sao lưu chỉ nên lưu trong ổ đĩa mã hóa và dưới quyền truy cập của bạn.</div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

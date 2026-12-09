@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: hendy-master-relay
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm install --omit=dev --no-audit --no-fund
+    startCommand: npm run start:relay
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HENDY_RELAY_TOKEN
+        generateValue: true
+      - key: HENDY_RELAY_PATH
+        value: /relay
