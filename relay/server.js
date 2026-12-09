@@ -50,7 +50,9 @@ async function readJson(request) {
 }
 
 function createRelayServer({ token = process.env.HENDY_RELAY_TOKEN, path: websocketPath = process.env.HENDY_RELAY_PATH || '/relay', host = '0.0.0.0', port = Number(process.env.PORT || 8787), logger = console } = {}) {
-  if (typeof token !== 'string' || token.length < 32) throw new Error('HENDY_RELAY_TOKEN phải có tối thiểu 32 ký tự.');
+  if (typeof token !== 'string' || token.length < 32 || token.length > 4096 || !/^[A-Za-z0-9._~+/-]+=*$/.test(token)) {
+    throw new Error('HENDY_RELAY_TOKEN phải có từ 32 đến 4096 ký tự hợp lệ.');
+  }
   if (!websocketPath.startsWith('/') || websocketPath.includes('?') || websocketPath.includes('#')) throw new Error('HENDY_RELAY_PATH không hợp lệ.');
 
   const devices = new Map();
