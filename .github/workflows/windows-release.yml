@@ -12,7 +12,9 @@ concurrency:
 jobs:
   relay-preflight:
     name: Verify live Relay HTTPS and authenticated WSS
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       HENDY_RELAY_URL: https://hendy-master-relay-1igj.onrender.com
       HENDY_RELAY_TOKEN: ${{ secrets.HENDY_RELAY_TOKEN }}
@@ -32,7 +34,9 @@ jobs:
   windows-build-sign:
     name: Build and verify signed Windows EXE
     needs: relay-preflight
+    if: github.ref == 'refs/heads/main'
     runs-on: windows-latest
+    timeout-minutes: 45
     env:
       WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
       WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
@@ -75,10 +79,21 @@ jobs:
             }
             Write-Host "Authenticode signature valid: $($file.Name)"
           }
+      - name: Generate SHA-256 checksums
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path release -Filter *.exe -Recurse
+          foreach ($file in $files) {
+            $hash = (Get-FileHash -FilePath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            $line = "$hash  $($file.Name)"
+            [System.IO.File]::WriteAllText("$($file.FullName).sha256", $line + [Environment]::NewLine, [System.Text.Encoding]::ASCII)
+          }
       - name: Upload signed Windows artifacts
         uses: actions/upload-artifact@v4
         with:
           name: HENDY-MASTER-Windows-x64
-          path: release/*.exe
+          path: |
+            release/*.exe
+            release/*.exe.sha256
           if-no-files-found: error
           retention-days: 14
