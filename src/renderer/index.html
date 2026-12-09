@@ -25,7 +25,7 @@
       </nav>
       <div class="sidebar-bottom">
         <div class="secure-chip"><i></i><span>MÃ HÓA CỤC BỘ</span></div>
-        <div class="version-label">HENDY MASTER · 1.0.0</div>
+        <div class="version-label">HENDY MASTER · 1.1.0</div>
       </div>
     </aside>
 
@@ -105,7 +105,7 @@
       <section id="page-remote" class="page">
         <div class="section-intro"><div><h2>Điều khiển tập trung</h2><p>Kết nối các máy HENDY qua relay WSS riêng. Không có mật khẩu tài khoản hoặc proxy trong gói tin remote.</p></div></div>
         <div class="panel form-panel"><div class="panel-head"><div><h3>Kết nối máy chủ relay</h3><p>Cần một máy chủ WSS do bạn quản lý; có thể triển khai thư mục relay kèm theo.</p></div><span id="remote-state-badge" class="status-pill neutral">Offline</span></div>
-          <form id="remote-form" class="form-grid"><label>Địa chỉ WSS<input name="url" type="url" placeholder="wss://your-relay.example.com" required></label><label>Relay token<input name="token" type="password" autocomplete="new-password" placeholder="Token bí mật tối thiểu 32 ký tự"></label><div class="form-actions"><label class="inline-check"><input id="allow-incoming" type="checkbox"> Cho phép thiết bị khác gửi lệnh đến máy này</label><button class="button primary" type="submit">Kết nối</button><button class="button danger-outline" type="button" id="remote-disconnect">Ngắt kết nối</button></div></form>
+          <form id="remote-form" class="form-grid"><label>Địa chỉ WSS<input name="url" type="url" placeholder="wss://your-relay.example.com" required></label><label>Relay token<input name="token" type="password" autocomplete="new-password" placeholder="Token bí mật tối thiểu 32 ký tự" maxlength="4096"></label><div class="form-actions"><label class="inline-check"><input id="allow-incoming" type="checkbox"> Cho phép thiết bị khác gửi lệnh đến máy này</label><button class="button primary" type="submit">Kết nối</button><button class="button danger-outline" type="button" id="remote-disconnect">Ngắt kết nối</button></div></form>
         </div>
         <div class="panel"><div class="panel-head"><div><h3>Thiết bị được kết nối</h3><p>Chọn thiết bị để xem trạng thái hoặc điều khiển tab.</p></div></div><div id="remote-devices" class="empty-state">Chưa có thiết bị khác trực tuyến.</div></div>
         <div class="panel"><div class="panel-head"><div><h3>Website cho phép điều khiển từ xa</h3><p>Lệnh OPEN/NAVIGATE chỉ được phép đến đúng origin nằm trong danh sách.</p></div></div><form id="origin-form" class="inline-form"><input name="origin" type="url" placeholder="https://example.com" required><button class="button small primary" type="submit">Thêm website tin cậy</button></form><div id="origin-list" class="chip-list"></div></div>
