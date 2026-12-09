@@ -39,7 +39,9 @@ function request(url, { method = 'GET', token, body } = {}) {
 }
 
 test('relay rejects weak tokens and keeps read APIs protected', async () => {
-  assert.throws(() => createRelayServer({ token: 'short' }), /32 ký tự/);
+  assert.throws(() => createRelayServer({ token: 'short' }), /32/);
+  assert.throws(() => createRelayServer({ token: 'R'.repeat(32) + ' space' }), /hợp lệ/);
+  assert.throws(() => createRelayServer({ token: 'R'.repeat(4097) }), /4096/);
   await withRelay(async ({ origin }) => {
     assert.equal((await request(`${origin}/health`)).status, 200);
     assert.equal((await request(`${origin}/api/slaves`)).status, 401);
