@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: hendy-master-windows-release
@@ -97,3 +97,36 @@ jobs:
             release/*.exe.sha256
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish signed Windows release to GitHub Releases
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = node -p "require('./package.json').version"
+          if ([string]::IsNullOrWhiteSpace($version)) {
+            throw "Cannot determine the HENDY MASTER version."
+          }
+          $tag = "v$version"
+          gh release view $tag --json tagName 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            throw "GitHub Release $tag already exists. Increment package.json version before publishing another release."
+          }
+          $executables = @(Get-ChildItem -Path release -Filter *.exe -File -Recurse)
+          if ($executables.Count -lt 1) {
+            throw "No signed Windows executable is available for release."
+          }
+          $assets = @()
+          foreach ($file in $executables) {
+            $checksum = Get-Item -LiteralPath "$($file.FullName).sha256" -ErrorAction Stop
+            $assets += $file.FullName
+            $assets += $checksum.FullName
+          }
+          $notes = @"
+          HENDY MASTER $version — Windows x64.
+          
+          Release gate: Relay HTTPS/WSS preflight passed; source checks and tests passed; every EXE passed Windows Authenticode signature validation; SHA-256 checksum files are attached.
+          
+          These artifacts are published only by the protected Windows release workflow after signature verification.
+          "@
+          gh release create $tag @assets --title "HENDY MASTER $version" --notes $notes --target $env:GITHUB_SHA
