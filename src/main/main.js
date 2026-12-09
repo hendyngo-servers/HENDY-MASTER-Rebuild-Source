@@ -4,7 +4,7 @@ const path = require('node:path');
 const { app, BrowserWindow, WebContentsView, ipcMain, session, safeStorage, clipboard, dialog, shell } = require('electron');
 const { SecureStore } = require('./persistence');
 const { RemoteBridge } = require('./remote-bridge');
-const { cleanText, safeWebUrl, safeOrigin, validateProxy, validateRemoteUrl, validateRemoteAction, makeId } = require('./validation');
+const { cleanText, safeWebUrl, safeOrigin, validateProxy, validateRemoteUrl, validateRelayToken, validateRemoteAction, makeId } = require('./validation');
 
 let mainWindow;
 let store;
@@ -541,8 +541,8 @@ function registerIpc() {
 
   handle('remote:configure', async (input) => {
     const url = validateRemoteUrl(String(input?.url || ''));
-    const token = String(input?.token || '').trim() || await store.getSecret('remote:token');
-    if (!token || token.length < 24 || token.length > 4096) throw new Error('Remote token phải có ít nhất 24 ký tự.');
+    const tokenInput = String(input?.token || '').trim();
+    const token = validateRelayToken(tokenInput || await store.getSecret('remote:token'));
     store.state.settings.remoteUrl = url;
     store.state.settings.remoteEnabled = true;
     store.state.settings.remoteControlEnabled = Boolean(input?.allowIncoming);
