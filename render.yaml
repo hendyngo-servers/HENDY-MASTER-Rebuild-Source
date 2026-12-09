@@ -4,7 +4,7 @@ services:
     runtime: node
     region: singapore
     plan: free
-    buildCommand: npm install --omit=dev --no-audit --no-fund
+    buildCommand: npm ci --omit=dev --no-audit --no-fund
     startCommand: npm run start:relay
     healthCheckPath: /health
     autoDeployTrigger: checksPass
