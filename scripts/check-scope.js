@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..');
 const roots = ['src', 'relay'];
 const extensions = new Set(['.js', '.html']);
 const forbidden = [
-  /\\/api\\/ai\\//i,
+  /\/api\/ai\//i,
   /hub:command/i,
   /hubCommand/i,
   /HENDY AI Manager/i,
@@ -34,7 +34,7 @@ for (const relative of files) {
 }
 
 if (violations.length) {
-  process.stderr.write(`Removed AI surface reintroduced:\\n${violations.join('\\n')}\\n`);
+  process.stderr.write(`Removed AI surface reintroduced:\n${violations.join('\n')}\n`);
   process.exit(1);
 }
-process.stdout.write(`AI Manager UI/API/IPC scope check passed across ${files.length} runtime files.\\n`);
+process.stdout.write(`AI Manager UI/API/IPC scope check passed across ${files.length} runtime files.\n`);
